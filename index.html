@@ -120,6 +120,53 @@ nav ul a:hover::after{width:100%}
 .books span:hover{transform:translateY(-14px)}
 .book-count{font-size:30px;font-weight:850;font-stretch:75%;color:var(--red);line-height:1}
 
+/* ===== WOW layer ===== */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--red),var(--pink-deep));z-index:120}
+.ring{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid var(--red);border-radius:50%;pointer-events:none;z-index:150;transition:width .25s,height .25s,margin .25s,background .25s,opacity .3s;opacity:0}
+.ring.big{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(198,58,31,.12)}
+.dot{position:fixed;left:0;top:0;width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--red);border-radius:50%;pointer-events:none;z-index:151;opacity:0}
+@media (pointer:coarse){.ring,.dot{display:none}}
+.petal-fx{position:fixed;pointer-events:none;z-index:140;width:14px;height:10px;border-radius:70% 0 70% 0}
+.hero-name h1 .ch{display:inline-block;transition:transform .35s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.marquee{background:var(--ink);color:var(--paper);overflow:hidden;white-space:nowrap;padding:16px 0;transform:rotate(-1.5deg) scale(1.03);position:relative;z-index:3;box-shadow:0 14px 30px -18px rgba(0,0,0,.5)}
+.marquee .track{display:inline-block;animation:marq 32s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.marquee span{font-size:clamp(26px,3.4vw,46px);font-weight:850;font-stretch:72%;text-transform:uppercase;margin:0 18px}
+.marquee span.s{font-family:var(--script);font-weight:400;text-transform:none;color:var(--pink);font-size:clamp(34px,4vw,56px)}
+.marquee i{color:var(--red);font-style:normal;font-size:28px;vertical-align:middle}
+@keyframes marq{to{transform:translateX(-50%)}}
+.proj{transform-style:preserve-3d;will-change:transform}
+
+.ticket{display:flex;align-items:stretch;background:var(--red);color:var(--paper);border-radius:10px;transform:rotate(-3deg);transition:transform .3s;cursor:default;position:relative}
+.ticket:hover{transform:rotate(2deg) scale(1.05)}
+.ticket>div{padding:10px 18px}
+.ticket small{display:block;font-size:9px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;opacity:.85}
+.ticket b{font-size:40px;font-weight:900;font-stretch:75%;line-height:1}
+.ticket .stub{border-left:2px dashed rgba(248,244,238,.7);display:grid;place-items:center;padding:0 14px;font-size:20px}
+
+/* FOOD */
+.food{display:grid;grid-template-columns:1.05fr 1fr;gap:5vw;align-items:center;margin-bottom:90px;background:var(--paper);padding:48px 44px;position:relative;overflow:hidden}
+.food::before{content:"";position:absolute;right:-120px;bottom:-120px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(216,132,44,.35),transparent 70%)}
+.food h3{font-size:clamp(52px,7vw,104px);color:var(--red);line-height:.86}
+.food h3 .ghost{color:var(--ink)}
+.food p{font-family:var(--serif);font-size:22px;line-height:1.35;margin:16px 0 22px;max-width:520px}
+.badge{display:inline-flex;align-items:center;gap:16px;background:var(--ink);color:var(--paper);border-radius:18px;padding:14px 22px 14px 16px;transform:rotate(-2deg);transition:transform .3s}
+.badge:hover{transform:rotate(0) scale(1.04)}
+.badge .medal{width:56px;height:56px;border-radius:50%;background:conic-gradient(from 0deg,#f6c453,#d8842c,#f6c453,#ffe7a6,#f6c453);display:grid;place-items:center;font-weight:900;color:var(--ink);font-size:13px;animation:spin 8s linear infinite}
+.badge .medal b{background:var(--ink);color:#f6c453;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:12px;letter-spacing:.05em}
+.badge strong{display:block;font-size:34px;font-weight:900;font-stretch:75%;line-height:1}
+.badge small{font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;opacity:.8}
+.wheel-box{display:flex;flex-direction:column;align-items:center;gap:18px;position:relative;z-index:1}
+.wheel-wrap{position:relative;width:min(340px,72vw);aspect-ratio:1}
+.wheel-wrap::after{content:"";position:absolute;left:50%;top:-14px;transform:translateX(-50%);border:14px solid transparent;border-top:24px solid var(--ink);filter:drop-shadow(0 3px 2px rgba(0,0,0,.25));z-index:3}
+.wheel{width:100%;height:100%;border-radius:50%;position:relative;transition:transform 4.2s cubic-bezier(.12,.75,.12,1);box-shadow:0 0 0 8px var(--ink),0 24px 50px -20px rgba(0,0,0,.45)}
+.wheel .lb{position:absolute;left:50%;top:50%;width:0;height:0}
+.wheel .lb span{position:absolute;left:0;top:0;transform:translate(-50%,-50%);font-size:26px;text-align:center;line-height:1}
+.wheel .lb span small{display:block;font:800 9px var(--cond);letter-spacing:.1em;text-transform:uppercase;color:var(--ink);margin-top:3px}
+.wheel .hub{position:absolute;inset:40%;border-radius:50%;background:var(--paper);box-shadow:0 0 0 4px var(--ink);display:grid;place-items:center;font-family:var(--script);color:var(--red);font-size:26px}
+.result{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;min-height:22px;text-align:center}
+.result b{color:var(--red);font-size:22px;letter-spacing:.02em;font-stretch:80%}
+
 /* SECTION BASICS */
 section{position:relative;padding:110px 0}
 .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:46px;border-bottom:1px solid currentColor;padding-bottom:14px}
@@ -315,6 +362,7 @@ footer .script{font-size:40px;color:var(--pink);opacity:1;text-transform:none;le
   .hero-tag{display:none}
   .brain-intro .script{text-align:left}
   .sec-head{flex-wrap:wrap}
+  .food{grid-template-columns:1fr;padding:32px 22px}
   .xp{grid-template-columns:1fr;gap:8px}
   .sk-grid{grid-template-columns:1fr}
   .btn{padding:13px 20px}
@@ -330,6 +378,7 @@ footer .script{font-size:40px;color:var(--pink);opacity:1;text-transform:none;le
 </style>
 </head>
 <body>
+<div id="progress"></div><div class="ring" id="ring"></div><div class="dot" id="dot"></div>
 
 <nav>
   <a href="#inicio" class="logo">Regina</a>
@@ -397,6 +446,8 @@ footer .script{font-size:40px;color:var(--pink);opacity:1;text-transform:none;le
   <span class="scroll-cue">baja ↓</span>
 </header>
 
+<div class="marquee" aria-hidden="true"><div class="track" id="marq"></div></div>
+
 <!-- ============ QUIÉN SOY ============ -->
 <section class="about" id="yo">
   <div class="wrap">
@@ -409,7 +460,7 @@ footer .script{font-size:40px;color:var(--pink);opacity:1;text-transform:none;le
       <div class="about-text rv">
         <p>Estudio <em>Matemáticas Aplicadas y Ciencia de Datos</em> en el ITAM. Me gusta entender cómo funcionan las cosas desde cero, ya sea un modelo, una base de datos o un cerebro.</p>
         <p>Me interesa muchísimo aprender cómo usar lo que sé en el <em>cuerpo humano</em>, sobre todo en el <em>cerebro</em>. Me encantaría hacer una maestría en <em>neurociencia computacional</em>. También me interesan mucho las <em>finanzas</em>.</p>
-        <p>Fuera del ITAM tomé un curso de <em>neurociencia</em> en <em>Columbia University</em> y uno de <em>psicología y negociación</em> en la <em>London School of Economics (LSE)</em>.</p>
+        <p>Fuera del ITAM tomé un curso de <em>neurociencia</em> en <em>Columbia University</em>, donde obtuve la calificación más alta del curso, y uno de <em>psicología y negociación</em> en la <em>London School of Economics (LSE)</em>.</p>
         <p>El próximo semestre me voy de intercambio a <em>UNSW</em>, en Sydney. Antes de todo esto fui gimnasta de competencia durante 12 años, y de ahí saqué la disciplina.</p>
         <div class="facts">
           <div><b>Carrera</b>Mate Aplicada + Ciencia de Datos</div>
@@ -417,7 +468,7 @@ footer .script{font-size:40px;color:var(--pink);opacity:1;text-transform:none;le
           <div><b>Intercambio</b>UNSW, Sydney · 2027</div>
           <div><b>Sueño</b>Maestría en neurociencia computacional</div>
           <div><b>Idiomas</b>Español nativo · inglés fluido</div>
-          <div><b>Cursos</b>Neurociencia · Columbia University</div>
+          <div><b>Cursos</b>Neurociencia · Columbia University (calificación más alta del curso)</div>
           <div><b>Cursos</b>Psicología y negociación · LSE</div>
           <div><b>También</b>Finanzas, libros y perfumería</div>
         </div>
@@ -544,20 +595,38 @@ footer .script{font-size:40px;color:var(--pink);opacity:1;text-transform:none;le
 </section>
 
 <!-- ============ BANDA ============ -->
-<div class="band"><span class="script">curiosa por naturaleza</span><p>datos · cerebro · música · libros · viajes · perfumes</p></div>
+<div class="band"><span class="script">curiosa por naturaleza</span><p>datos · cerebro · música · comida · libros · viajes · perfumes</p></div>
 
 <!-- ============ LO LIBRE ============ -->
 <section class="libre" id="libre">
   <div class="wrap">
     <div class="sec-head rv"><h2 class="display">Lo libre</h2><span class="num">(06)</span></div>
 
+    <div class="food rv">
+      <div style="position:relative;z-index:1">
+        <span class="num">comida</span>
+        <h3 class="display">Fan de<br><span class="ghost">la comida</span></h3>
+        <p>Me encanta descubrir restaurantes nuevos y calificar cada lugar al que voy. Estoy en el <em>top 5% de raters</em> de Beli, la app para rankear restaurantes.</p>
+        <div class="badge"><div class="medal"><b>TOP</b></div><div><strong><span id="pct">0</span>%</strong><small>top raters · Beli</small></div></div>
+      </div>
+      <div class="wheel-box">
+        <span class="label">¿no sabes qué comer? gira la ruleta</span>
+        <div class="wheel-wrap"><div class="wheel" id="wheel"><div class="hub">yum</div></div></div>
+        <button class="btn" id="spin">Girar ↻</button>
+        <div class="result" id="result">&nbsp;</div>
+      </div>
+    </div>
+
     <div class="music">
       <div class="vinyl-wrap rv"><div class="vinyl" id="vinyl" title="pausa / play"><div class="lbl"><span>Just Like<br>Heaven</span></div></div>
         <div class="now"><span class="label">sonando ahora</span><b>Just Like Heaven</b><span>The Cure</span></div></div>
       <div class="music-text rv">
         <h3 class="display">Música<br><span class="ghost">todo el día</span></h3>
-        <p>La música me acompaña en todo: al estudiar, al programar y al viajar. Escucho de todo, pero estos son mis artistas favoritos.</p>
-        <div class="eq" id="eq"></div>
+        <p>La música me acompaña en todo: al estudiar, al programar y al viajar. Soy fanática de los conciertos y he ido a más de 50. Escucho de todo, pero estos son mis artistas favoritos.</p>
+        <div style="display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-bottom:16px">
+          <div class="ticket"><div><small>admit one · conciertos</small><b><span id="conc">0</span>+</b></div><span class="stub">★</span></div>
+          <div class="eq" id="eq" style="margin:0"></div>
+        </div>
         <ul class="tracks">
           <li><span>The Cure</span><span>Just Like Heaven</span></li>
           <li><span>Olivia Rodrigo</span><span>a todo volumen</span></li>
@@ -655,6 +724,56 @@ const rummi=document.getElementById('rummi');
 function dealTiles(){rummi.innerHTML='';'REGINA'.split('').forEach((ch,i)=>{const s=document.createElement('span');s.textContent=ch;s.style.color=rcol[Math.floor(Math.random()*4)];s.style.transform=`rotate(${(Math.random()*8-4).toFixed(1)}deg)`;rummi.appendChild(s)})}
 dealTiles();rummi.addEventListener('click',dealTiles);
 
+/* ===== WOW layer ===== */
+const fine=matchMedia('(pointer:fine)').matches, calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* scroll progress */
+const prog=document.getElementById('progress');
+addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+/* cursor ring */
+if(fine){const ring=document.getElementById('ring'),dot=document.getElementById('dot');let mx=-100,my=-100,rx=-100,ry=-100;
+  addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.transform=`translate(${mx}px,${my}px)`;ring.style.opacity=dot.style.opacity=1});
+  document.addEventListener('mouseleave',()=>{ring.style.opacity=dot.style.opacity=0});
+  (function loop(){rx+=(mx-rx)*.18;ry+=(my-ry)*.18;ring.style.transform=`translate(${rx}px,${ry}px)`;requestAnimationFrame(loop)})();
+  document.addEventListener('mouseover',e=>{ring.classList.toggle('big',!!e.target.closest('a,button,.proj,canvas,.vinyl,.wheel,.rummi,.pb,.books,.domino,.butterfly,.stamp'))});}
+/* petal burst on click */
+const pcol=['#C63A1F','#EFC4E4','#D8842C','#C9D6E5','#B9579A','#f39b7d'];
+addEventListener('click',e=>{if(calm||e.target.closest('canvas'))return;
+  for(let i=0;i<14;i++){const el=document.createElement('div');el.className='petal-fx';el.style.background=pcol[i%pcol.length];document.body.appendChild(el);
+    let x=e.clientX,y=e.clientY,a=Math.random()*Math.PI*2,v=3+Math.random()*5,vx=Math.cos(a)*v,vy=Math.sin(a)*v-3,r=Math.random()*360,vr=(Math.random()-.5)*20,life=0;
+    (function f(){life++;vy+=.18;vx*=.98;x+=vx;y+=vy;r+=vr;el.style.transform=`translate(${x}px,${y}px) rotate(${r}deg)`;el.style.opacity=1-life/70;
+      if(life<70)requestAnimationFrame(f);else el.remove()})()}});
+/* magnetic hero letters */
+document.querySelectorAll('.hero-name h1 > span').forEach(sp=>{sp.innerHTML=[...sp.textContent].map(c=>`<span class="ch">${c}</span>`).join('')});
+const chs=[...document.querySelectorAll('.hero-name h1 .ch')];
+if(fine&&!calm){document.querySelector('.hero').addEventListener('mousemove',e=>{chs.forEach(c=>{const r=c.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=cx-e.clientX,dy=cy-e.clientY,d=Math.hypot(dx,dy),k=Math.max(0,1-d/220);
+    c.style.transform=k?`translate(${dx/d*k*26}px,${dy/d*k*26}px) rotate(${dx/d*k*10}deg) scale(${1+k*.08})`:''})});
+  document.querySelector('.hero').addEventListener('mouseleave',()=>chs.forEach(c=>c.style.transform=''));}
+/* marquee */
+const words=['Datos','neurociencia','Finanzas','música','Comida','libros','Viajes','perfumes','Machine learning','curiosidad'];
+const once=words.map((w,i)=>`<span class="${i%2?'s':''}">${w}</span><i>✶</i>`).join('');
+document.getElementById('marq').innerHTML=once+once;
+/* 3D tilt on project cards */
+if(fine&&!calm)document.querySelectorAll('.proj').forEach(c=>{c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  c.style.transition='transform .08s';c.style.transform=`perspective(900px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-6px)`});
+  c.addEventListener('mouseleave',()=>{c.style.transition='transform .6s';c.style.transform=''})});
+/* concerts count-up */
+const conc=document.getElementById('conc');let cdone=false;
+new IntersectionObserver(es=>{if(es[0].isIntersecting&&!cdone){cdone=true;let v=0;const t=setInterval(()=>{v+=1;conc.textContent=v;if(v>=50)clearInterval(t)},25)}},{threshold:.5}).observe(conc);
+/* top 5% count-up */
+const pct=document.getElementById('pct');let counted=false;
+new IntersectionObserver(es=>{if(es[0].isIntersecting&&!counted){counted=true;let v=100;const t=setInterval(()=>{v-=3;if(v<=5){v=5;clearInterval(t)}pct.textContent=v},28)}},{threshold:.5}).observe(pct);
+/* food wheel */
+const foods=[['🍣','sushi'],['🌮','tacos'],['🍝','pasta'],['🍜','ramen'],['🥞','brunch'],['🍕','pizza'],['🦐','mariscos'],['🍰','postre']];
+const fcol=['#C63A1F','#EFC4E4','#D8842C','#C9D6E5','#F8F4EE','#B9579A','#f39b7d','#F1ECE4'];
+const wheel=document.getElementById('wheel'),seg=360/foods.length;
+wheel.style.background='conic-gradient('+foods.map((f,i)=>`${fcol[i]} ${i*seg}deg ${(i+1)*seg}deg`).join(',')+')';
+foods.forEach((f,i)=>{const a=(i+.5)*seg,lb=document.createElement('div');lb.className='lb';lb.style.transform=`rotate(${a}deg)`;
+  lb.innerHTML=`<span style="transform:translate(-50%,-50%) translateY(calc(min(340px,72vw)*-.33)) rotate(0deg)">${f[0]}<small>${f[1]}</small></span>`;wheel.insertBefore(lb,wheel.firstChild)});
+let rot=0,spinning=false;
+document.getElementById('spin').addEventListener('click',()=>{if(spinning)return;spinning=true;document.getElementById('result').innerHTML='girando…';
+  rot+=1440+Math.floor(Math.random()*360);wheel.style.transform=`rotate(${rot}deg)`;
+  setTimeout(()=>{const a=(360-rot%360)%360,k=Math.floor(a/seg);document.getElementById('result').innerHTML=`hoy toca: <b>${foods[k][0]} ${foods[k][1]}</b>`;spinning=false},4300)});
+
 /* perfume shelf: 42 little bottles */
 (()=>{const sh=document.getElementById('shelf');
   const cols=[['#f7d9ee','#e79acb'],['#e2ecf6','#9fb7d3'],['#ffe0c4','#e9a46a'],['#fbe7a8','#e2b84a'],['#f6c9bd','#d9725a'],['#d9efe3','#8fc4a6'],['#efe6f8','#b49ad6'],['#fff','#d9d2c9'],['#f3b6b6','#c63a1f']];
@@ -692,7 +811,8 @@ const CATS={
   musica:{name:'música',color:'#C63A1F'},
   juegos:{name:'juegos y libros',color:'#3E8A6A'},
   viajes:{name:'viajes',color:'#D8842C'},
-  perf:{name:'perfumes',color:'#B9579A'}
+  perf:{name:'perfumes',color:'#B9579A'},
+  comida:{name:'comida',color:'#E0A100'}
 };
 const N=[
  {id:'regina',c:'yo',t:'Regina',s:'el centro de todo',d:'Estudiante de Mate Aplicada y Ciencia de Datos en el ITAM. Curiosa, fan de mil cosas, y todas se conectan aquí.'},
@@ -701,10 +821,10 @@ const N=[
  {id:'btc',c:'proy',t:'Bitcoin Whales',s:'siguiendo ballenas',d:'Rastrea carteras gigantes de Bitcoin y convierte sus movimientos en señales.'},
  {id:'itam',c:'mate',t:'ITAM',s:'mi casa',d:'Matemáticas Aplicadas + Ciencia de Datos, doble carrera.'},
  {id:'prob',c:'mate',t:'Probabilidad',s:'todo es aleatorio',d:'La base para modelar desde ballenas de Bitcoin hasta neuronas que disparan.'},
- {id:'neuro',c:'mate',t:'Neurociencia',s:'computacional',d:'Lo que más me emociona: usar mate y datos para entender el cuerpo y el cerebro. Tomé un curso de neurociencia en Columbia y sueño con una maestría en neurociencia computacional.'},
+ {id:'neuro',c:'mate',t:'Neurociencia',s:'computacional',d:'Lo que más me emociona: usar mate y datos para entender el cuerpo y el cerebro. Tomé un curso de neurociencia en Columbia (con la calificación más alta del curso) y sueño con una maestría en neurociencia computacional.'},
  {id:'fin',c:'mate',t:'Finanzas',s:'me encantan',d:'Mercados, modelos y dinero: otra forma de aplicar la probabilidad. Y llevo la tesorería de BIU.'},
  {id:'python',c:'mate',t:'Python + SQL',s:'mis herramientas',d:'Con lo que construyo casi todo, más Git y Docker.'},
- {id:'musica',c:'musica',t:'Música',s:'todo el día',d:'Amo escuchar música. Siempre hay algo sonando.'},
+ {id:'musica',c:'musica',t:'Música',s:'50+ conciertos',d:'La música me acompaña en todo, y he ido a más de 50 conciertos.'},
  {id:'olivia',c:'musica',t:'Olivia Rodrigo',s:'a todo volumen',d:'Para cantar a gritos.'},
  {id:'fred',c:'musica',t:'Fred again..',s:'para bailar',d:'Energía pura.'},
  {id:'lorde',c:'musica',t:'Lorde',s:'para sentir',d:'Letras que se quedan.'},
@@ -718,6 +838,8 @@ const N=[
  {id:'sydney',c:'viajes',t:'Sydney',s:'2027',d:'Intercambio en UNSW el próximo semestre.'},
  {id:'viajar',c:'viajes',t:'Viajar',s:'mi cosa favorita',d:'Lo que más amo hacer en el mundo.'},
  {id:'poreuropa',c:'viajes',t:'Por Europa',s:'datos de viajes',d:'Gestioné datos de una agencia de viajes que creció a 180+ viajeros.'},
+ {id:'comida',c:'comida',t:'Comida',s:'fan total',d:'Me encanta probar restaurantes nuevos.'},
+ {id:'beli',c:'comida',t:'Top 5% Beli',s:'rater pro',d:'Estoy en el top 5% de raters de Beli, la app para rankear restaurantes.'},
  {id:'perf',c:'perf',t:'Perfumes',s:'mi colección',d:'Más de 40 perfumes en mi colección y cursos de perfumería.'},
  {id:'fresh',c:'perf',t:'Frescos',s:'notas limpias',d:'Cítricos y notas frescas.'},
  {id:'sweet',c:'perf',t:'Dulces',s:'sin pasarse',d:'Dulces pero no tan gourmand.'}
@@ -728,8 +850,8 @@ const E=[['nerv','nfl'],['nfl','btc'],['btc','nerv'],['nerv','python'],['nfl','p
  ['fin','prob'],['fin','btc'],['fin','itam'],['leer','neuro'],['leer','rummi'],['poreuropa','viajar'],['poreuropa','nfl'],['poreuropa','python'],
  ['soli','rummi'],['rummi','domino'],['domino','soli'],['rummi','prob'],
  ['viajar','paris'],['viajar','sydney'],['sydney','itam'],['paris','lorde'],['paris','perf'],
- ['perf','fresh'],['perf','sweet'],['fresh','sweet'],['musica','viajar'],['soli','musica']];
-const hub=['nerv','itam','musica','rummi','viajar','perf','neuro','leer'];
+ ['comida','beli'],['comida','viajar'],['comida','paris'],['beli','python'],['comida','sweet'],['perf','fresh'],['perf','sweet'],['fresh','sweet'],['musica','viajar'],['soli','musica']];
+const hub=['nerv','itam','musica','rummi','viajar','perf','neuro','leer','comida'];
 hub.forEach(h=>E.push(['regina',h]));
 
 const idx={};N.forEach((n,i)=>{idx[n.id]=i;n.i=i;n.adj=[];n.fireT=-1e9;n.ref=0});
